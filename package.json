@@ -1,0 +1,1 @@
+{ "name": "loan-emi-calculator", "version": "1.0.0", "description": "Loan EMI and schedule calculator with flat-rate comparison", "license": "MIT", "author": "Faijas Thacharakkal", "private": true, "main": "loan.js", "scripts": { "test": "node --test" } }

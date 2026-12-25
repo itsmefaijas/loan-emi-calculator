@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loan EMI Calculator with schedule and flat-rate check</title>
+  <meta name="description" content="Monthly instalment, total interest and the full repayment schedule for a loan, with extra payments, and the real rate behind a flat-rate car or personal loan.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top"><h1>Loan EMI Calculator</h1></header>
+  <main>
+    <section class="card">
+      <div class="row">
+        <label class="field"><span>Loan amount</span><input id="P" type="number" step="any" min="0" value="10000"></label>
+        <label class="field"><span>Yearly interest rate %</span><input id="rate" type="number" step="any" min="0" value="5"></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Term (months)</span><input id="n" type="number" min="1" step="1" value="60"></label>
+        <label class="field"><span>The bank quotes this rate as</span><select id="kind"><option value="reducing">reducing balance</option><option value="flat">flat rate</option></select></label>
+      </div>
+      <label class="field"><span>Extra payment each month (optional)</span><input id="extra" type="number" step="any" min="0" value="0"></label>
+      <p id="error" class="error" hidden></p>
+      <div class="kpis" id="out"></div>
+      <p class="note" id="flatNote" hidden></p>
+    </section>
+    <section class="card">
+      <h2>Repayment schedule</h2>
+      <div class="wrap"><table id="tbl"><thead><tr><th>Month</th><th>Payment</th><th>Interest</th><th>Principal</th><th>Balance</th></tr></thead><tbody></tbody></table></div>
+      <div class="actions"><button type="button" id="csv">Download CSV</button></div>
+    </section>
+  </main>
+  <footer>Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/loan-emi-calculator">Source on GitHub</a> · MIT</footer>
+  <script src="loan.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
