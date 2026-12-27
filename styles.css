@@ -97,3 +97,9 @@ footer a{color:var(--blue);font-weight:600}
 .kpi{border:1px solid var(--line);border-radius:12px;padding:.6rem}.kpi b{display:block;font-size:1.3rem;color:var(--blue)}
 .wrap{max-height:28rem;overflow:auto}
 td,th{font-variant-numeric:tabular-nums}
+
+/* v3 features */
+.big{font-size:1.6rem;font-weight:800;margin:.2rem 0;color:var(--blue)}
+#cmp input,#cmp select{padding:.45rem .6rem}
+#cmp tfoot td{font-weight:650}
+td.best{color:var(--ok)}

@@ -28,10 +28,40 @@
         <label class="field"><span>Term (months)</span><input id="n" type="number" min="1" step="1" value="60"></label>
         <label class="field"><span>The bank quotes this rate as</span><select id="kind"><option value="reducing">reducing balance</option><option value="flat">flat rate</option></select></label>
       </div>
-      <label class="field"><span>Extra payment each month (optional)</span><input id="extra" type="number" step="any" min="0" value="0"></label>
+      <div class="row">
+        <label class="field"><span>Extra payment each month (optional)</span><input id="extra" type="number" step="any" min="0" value="0"></label>
+        <label class="field"><span>Processing fee (optional)</span><input id="fee" type="number" step="any" min="0" value="0"></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>One-off payment (optional)</span><input id="lumpAmt" type="number" step="any" min="0" value="0"></label>
+        <label class="field"><span>…in month</span><input id="lumpMonth" type="number" step="1" min="1" value="12"></label>
+      </div>
+      <label class="field"><span>Your monthly salary (optional, to see how much of it the loan takes)</span><input id="salary" type="number" step="any" min="0"></label>
       <p id="error" class="error" hidden></p>
       <div class="kpis" id="out"></div>
       <p class="note" id="flatNote" hidden></p>
+    </section>
+    <section class="card">
+      <h2>How much can I borrow?</h2>
+      <div class="row">
+        <label class="field"><span>Monthly amount I can pay</span><input id="budget" type="number" step="any" min="0" value="250"></label>
+        <div class="field"><span>Largest loan at this rate and term</span><p class="big" id="maxLoan"></p></div>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Compare two offers</h2>
+      <p class="muted">Same loan amount. Enter each bank's rate, how it is quoted, the term and any fee.</p>
+      <div class="wrap"><table id="cmp"><thead><tr><th></th><th>Offer A</th><th>Offer B</th></tr></thead><tbody>
+        <tr><td>Rate %</td><td><input id="aRate" type="number" step="any" value="5"></td><td><input id="bRate" type="number" step="any" value="8"></td></tr>
+        <tr><td>Quoted as</td><td><select id="aKind"><option value="flat">flat</option><option value="reducing">reducing</option></select></td><td><select id="bKind"><option value="reducing">reducing</option><option value="flat">flat</option></select></td></tr>
+        <tr><td>Months</td><td><input id="aN" type="number" step="1" value="60"></td><td><input id="bN" type="number" step="1" value="60"></td></tr>
+        <tr><td>Fee</td><td><input id="aFee" type="number" step="any" value="0"></td><td><input id="bFee" type="number" step="any" value="150"></td></tr>
+      </tbody><tfoot id="cmpOut"></tfoot></table></div>
+      <p class="note" id="cmpNote"></p>
+    </section>
+    <section class="card">
+      <h2>Year by year</h2>
+      <div class="wrap"><table id="years"><thead><tr><th>Year</th><th>Paid</th><th>Interest</th><th>Principal</th><th>Balance</th></tr></thead><tbody></tbody></table></div>
     </section>
     <section class="card">
       <h2>Repayment schedule</h2>
